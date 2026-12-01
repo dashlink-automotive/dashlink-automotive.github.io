@@ -484,7 +484,8 @@ h1,h2,h3,h4{font-family:var(--font-head);letter-spacing:-.022em;line-height:1.06
         var play = document.getElementById('flowPlay'),
             man  = document.getElementById('flowManual');
         if(!play && !man) return;
-        var BLOCKED = ["PK"];
+        // Empty since 2026-12: DashLink Wireless (the pay-on-phone app) is on Play in Pakistan.
+        var BLOCKED = [];
         var TZ = {'Asia/Karachi':'PK','Europe/Berlin':'DE','Europe/Busingen':'DE','Asia/Jerusalem':'IL','Asia/Tel_Aviv':'IL'};
         var tz=''; try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){}
         var cc = TZ[tz] || '';

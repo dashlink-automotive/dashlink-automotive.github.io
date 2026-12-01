@@ -19,9 +19,11 @@
   /* ---------- Play URL builder ----------
      Keep in step with src/play-url.mjs and src/config.mjs. */
   var APPS = { headunit: 'com.auto.dashlink.headunit', wireless: 'com.auto.dashlinkwireless' };
-  // Countries where the apps aren't listed on Google Play. Head-unit buttons
-  // fall back to the APK download page there; DashLink Wireless buttons hide.
-  var NO_PLAY = ['PK', 'IL', 'DE'];
+  // Countries where each app isn't listed on Google Play. Head-unit buttons fall
+  // back to the APK download page there; DashLink Wireless buttons hide. Per app:
+  // since 2026-12 DashLink Wireless is on Play in Pakistan — it is how APK users
+  // there pay — while the head-unit app still is not.
+  var NO_PLAY = { headunit: ['PK', 'IL', 'DE'], wireless: ['IL', 'DE'] };
   var UTM_KEY = 'dashlink_utm_v1';
 
   function readUtm() {
@@ -55,9 +57,13 @@
 
   var utm = readUtm();
   // ?noplay / ?forceplay let you preview either behaviour from anywhere
-  var noPlay = /[?&]forceplay\b/.test(location.search) ? false : (NO_PLAY.indexOf(country()) !== -1 || /[?&]noplay\b/.test(location.search));
+  var cc = country();
+  function noPlayFor(app) {
+    if (/[?&]forceplay\b/.test(location.search)) return false;
+    return (NO_PLAY[app] || []).indexOf(cc) !== -1 || /[?&]noplay\b/.test(location.search);
+  }
   document.querySelectorAll('a[data-play]').forEach(function (a) {
-    if (noPlay) {
+    if (noPlayFor(a.getAttribute('data-play'))) {
       var fb = a.getAttribute('data-fallback');
       if (fb) {
         a.href = fb; a.removeAttribute('target'); a.removeAttribute('rel');

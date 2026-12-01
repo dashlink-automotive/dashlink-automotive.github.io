@@ -122,7 +122,7 @@ https://play.google.com/store/apps/details?id=<app id>&referrer=<URL-encoded>
 - The page key is the path with `/` turned into `-`, for example `racing-track-day`.
 - The HTML ships with the organic URL so links work without JavaScript, and `site.js` rewrites them on load.
 
-**Region fallback.** Where the apps aren't listed on Google Play (`NO_PLAY` in `assets/site.js`, currently PK, IL and DE, detected from the timezone), head-unit buttons become "Download DashLink" and point to `/download/` (the APK). DashLink Wireless buttons are hidden there.
+**Region fallback.** Where an app isn't listed on Google Play (`NO_PLAY` in `assets/site.js`, per app, detected from the timezone), head-unit buttons become "Download DashLink" and point to `/download/` (the APK), and DashLink Wireless buttons are hidden. Head unit: PK, IL, DE. Wireless: IL, DE (on Play in Pakistan since 2026-12, so APK users there can pay on their phone). `/premium/` shows the manual route only for `BLOCKED` countries — none now.
 
 ## Analytics events
 
