@@ -15,9 +15,17 @@ export const APPS = {
   wireless: 'com.auto.dashlinkwireless',
 };
 
+// DashLink CarPlay waitlist: the form writes one Firestore document per person.
+// It only works while the rule in docs/carplay-waitlist.md is deployed.
+export const WAITLIST = {
+  endpoint: 'https://firestore.googleapis.com/v1/projects/dashlink-49d23/databases/(default)/documents:commit',
+  doc: 'projects/dashlink-49d23/databases/(default)/documents/carplay_waitlist/',
+};
+
 // Main navigation (order = order on screen). `racing` gets the red treatment.
 export const NAV = [
   { key: 'android-auto', label: 'Android Auto', href: 'android-auto/', blurb: 'USB, wireless and self mode on your head unit' },
+  { key: 'carplay', label: 'CarPlay', href: 'carplay/', blurb: 'New, in beta. Join the waitlist', beta: true },
   { key: 'dashboard', label: 'Dashboard', href: 'dashboard/', blurb: 'Dock mode, 7 layouts, 6 speedometers' },
   { key: 'trips-fuel-maintenance', label: 'Trips & fuel', href: 'trips-fuel-maintenance/', blurb: 'Trip computer, fuel estimates, service reminders' },
   { key: 'diagnostics', label: 'Diagnostics', href: 'diagnostics/', blurb: 'Fault codes, engine gauges and live data' },

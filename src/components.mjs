@@ -916,8 +916,8 @@ export const section = (inner, attrs = '') => `<section class="block" ${attrs}><
 /* ---------------- nav + footer ---------------- */
 function nav(page) {
   const brand = page.racing ? racingLockup() : wordmark();
-  const links = NAV.map((n) => `<a href="${r(n.href)}"${n.racing ? ' class="nl-racing"' : ''}${n.key === page.pillar ? ' aria-current="page"' : ''}>${n.label}</a>`).join('');
-  const sheet = NAV.map((n) => `<a href="${r(n.href)}"${n.racing ? ' class="nl-racing"' : ''}><b>${n.label}</b><small>${n.blurb}</small></a>`).join('');
+  const links = NAV.map((n) => `<a href="${r(n.href)}"${n.racing ? ' class="nl-racing"' : n.beta ? ' class="nl-beta"' : ''}${n.key === page.pillar ? ' aria-current="page"' : ''}>${n.label}</a>`).join('');
+  const sheet = NAV.map((n) => `<a href="${r(n.href)}"${n.racing ? ' class="nl-racing"' : n.beta ? ' class="nl-beta"' : ''}><b>${n.label}</b><small>${n.blurb}</small></a>`).join('');
   return `
 <header class="nav" id="nav">
   <a class="brand" href="${r('') || './'}" aria-label="DashLink home">${brand}</a>
@@ -941,12 +941,12 @@ function footer() {
         <p>Adds Android Auto, a car dashboard and a motorsport timing suite to the Android head unit already in your car. Try it free.</p>
         <a href="${r('racing/')}" class="foot-racing">${racingLockup('sm')}</a>
       </div>
-      ${col('Product', [['Android Auto', 'android-auto/'], ['Dashboard', 'dashboard/'], ['Trips, fuel &amp; car care', 'trips-fuel-maintenance/'], ['Plans', 'plans/']])}
+      ${col('Product', [['Android Auto', 'android-auto/'], ['CarPlay (beta)', 'carplay/'], ['Dashboard', 'dashboard/'], ['Trips, fuel &amp; car care', 'trips-fuel-maintenance/'], ['Plans', 'plans/']])}
       ${col('Racing', [['Overview', 'racing/'], ['Track day', 'racing/track-day/'], ['Rally', 'racing/rally/'], ['Performance', 'racing/performance/']])}
       ${col('Help', [['DashLink Wireless', 'wireless-app/'], ['Support', 'support/'], ['Download &amp; install', 'download/'], ['Activate your plan', 'premium/'], ['Email us', 'mailto:' + SITE.email]])}
     </div>
     <div class="foot-legal">
-      <p>Android Auto and Android are trademarks of Google LLC. Google Play is a trademark of Google LLC. DashLink is an independent app and is not affiliated with or endorsed by Google.</p>
+      <p>Android Auto and Android are trademarks of Google LLC. Google Play is a trademark of Google LLC. CarPlay, iPhone and Siri are trademarks of Apple Inc. DashLink is independent and is not affiliated with or endorsed by Google or Apple.</p>
       <p>Screens are illustrative. Features and compatibility depend on your head unit, phone and software version. Fuel, range, trip cost and dyno power figures are estimates. DashLink Racing is for closed courses only.</p>
       <p class="foot-row"><span>&copy; ${SITE.year} DashLink</span><a href="${r('privacy/')}">Privacy</a><a href="${r('terms/')}">Terms</a><a href="#" data-cookie-settings>Cookie settings</a></p>
     </div>
@@ -961,7 +961,7 @@ export function layout(page, body) {
   const title = esc(strip(page.title));
   const desc = esc(strip(page.description));
   return `<!doctype html>
-<html lang="en" data-page="${page.key}" data-pillar="${page.pillar}" class="${page.racing ? 't-racing' : ''}">
+<html lang="en" data-page="${page.key}" data-pillar="${page.pillar}" class="${page.racing ? 't-racing' : page.theme || ''}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -982,8 +982,8 @@ export function layout(page, body) {
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.dashlinkReady)document.documentElement.classList.add('no-reveal')},3000)</script>
 <link rel="stylesheet" href="${r('assets/site.css')}?v=${page.version}">
-<script src="${r('assets/analytics.js')}?v=${page.version}" defer></script>
-<script src="${r('assets/site.js')}?v=${page.version}" defer></script>
+${(page.assets || []).map((a) => `<link rel="stylesheet" href="${r(`assets/${a}.css`)}?v=${page.version}">\n`).join('')}<script src="${r('assets/analytics.js')}?v=${page.version}" defer></script>
+<script src="${r('assets/site.js')}?v=${page.version}" defer></script>${(page.assets || []).map((a) => `\n<script src="${r(`assets/${a}.js`)}?v=${page.version}" defer></script>`).join('')}
 </head>
 <body>
 <div class="ambient" aria-hidden="true"></div>

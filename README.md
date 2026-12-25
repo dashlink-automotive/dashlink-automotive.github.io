@@ -10,6 +10,7 @@ The site has one landing page per campaign pillar, a stable anchor on every feat
 |---|---|---|
 | `/` | `src/pages/00-home.mjs` | "Try DashLink free" hero, pillar cards with plan badges, Android Auto showcase, DashLink Racing band, three ways to connect, plans table |
 | `/android-auto/` | `10-android-auto.mjs` | USB, wireless, self mode, cheap units, wheel keys… |
+| `/carplay/` | `15-carplay.mjs`, `src/carplay.mjs` | DashLink CarPlay (beta) launch page and waitlist. Its own `assets/carplay.css` and `carplay.js`, also loaded on the home page |
 | `/dashboard/` | `20-dashboard.mjs` | Dock mode, layouts, speedometers, car paint… |
 | `/trips-fuel-maintenance/` | `30-trips.mjs` | Trip computer, logbook, fuel estimates, reminders |
 | `/racing/` | `50-racing.mjs` | DashLink Racing overview (red theme) |
@@ -140,11 +141,16 @@ GA4 property `G-M4ZK8N420L`, all in `assets/analytics.js` and `assets/site.js`. 
 | `apk_download` | the APK download on `/download/` | `file_name`, `app_version` |
 | `download_cta_click` | a link to `/download/` | `link_location`, `link_text` |
 | `premium_purchase_intent` | a plan purchase request (WhatsApp or email, from `/premium/`) | `method` |
+| `waitlist_join`, `waitlist_error`, `waitlist_share`, `carplay_start` | the DashLink CarPlay waitlist and hero demo | `page` |
 | `whatsapp_click`, `email_click` | support contact | `link_location`, `link_text` |
 
 In GA4 → Admin → Custom definitions, register `pillar`, `hero_variant`, `variant`, `anchor`, `cta`, `destination` and `plan` as event-scoped dimensions.
 
 **Consent.** Visitors with a European timezone see a banner, and GA4 loads only after they accept. To ask everyone (non-essential off by default everywhere), set `CONSENT_EVERYWHERE = true` in `assets/analytics.js`.
+
+## DashLink CarPlay waitlist
+
+The form on `/carplay/` saves to Firestore. It needs one security rule, and every submission fails until that rule is deployed: see `docs/carplay-waitlist.md`.
 
 ## Brand and legal rules (from the website brief)
 
@@ -152,6 +158,7 @@ In GA4 → Admin → Custom definitions, register `pillar`, `hero_variant`, `var
 - Model: try free (every feature unlocked during the trial); afterwards DashLink stays free and Drive or Pro unlock more. Both plans are "pay once". Never say the app stops working after the trial.
 - Primary CTA everywhere: "Try DashLink free" (Play link). Secondary: "See plans" (`/plans/`). Both are the hero and final-CTA defaults.
 - Badges: Drive or Pro; features with no badge are free. The rows of the plans table live in `PLAN_ROWS` in `src/config.mjs`.
+- **DashLink CarPlay** is in beta: always show the Beta tag, never promise a date, price or place, and never call it certified or endorsed by Apple. Keep the Apple line in the footer. Its map and music are our own drawing (`screen()` in `src/carplay.mjs`); don't replace them with Android Auto, Apple or third-party app screenshots.
 - Say "works with Android Auto" only. Use no Google logos, and keep the trademark line in the footer.
 - Don't state the trial length, prices, or "lifetime / monthly".
 - No third-party brands in copy or visuals: no car makers, no music or map app names.
@@ -164,7 +171,7 @@ In GA4 → Admin → Custom definitions, register `pillar`, `hero_variant`, `var
 The local folder isn't a git repo. Copy these into the Pages repo (`dashlink-automotive/dashlink-automotive.github.io`) and push `main`:
 
 ```
-index.html  android-auto/  dashboard/  trips-fuel-maintenance/  racing/  wireless-app/  plans/  pro/  support/  terms/
+index.html  android-auto/  carplay/  dashboard/  trips-fuel-maintenance/  racing/  wireless-app/  plans/  pro/  support/  terms/
 features/  download/  premium/  privacy/  assets/  src/  docs/  sitemap.xml  robots.txt  README.md  .nojekyll  .gitignore
 ```
 
