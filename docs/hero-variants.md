@@ -12,7 +12,7 @@ A variant is picked by `?c=<key or alias>`, or else when `utm_campaign` contains
 
 Try: `https://dashlink-automotive.github.io/?c=`
 
-Anchors: `#carplay` `#explore` `#showcase` `#upgrade` `#racing` `#debrief` `#pit-wall` `#phone-sensors` `#wireless` `#connect` `#plans`
+Anchors: `#explore` `#showcase` `#upgrade` `#racing` `#debrief` `#pit-wall` `#phone-sensors` `#wireless` `#connect` `#plans`
 
 Organic Play URL: `https://play.google.com/store/apps/details?id=com.auto.dashlink.headunit&referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Dhome%26utm_term%3Dhome`
 
@@ -31,18 +31,6 @@ Try: `https://dashlink-automotive.github.io/android-auto/?c=wireless`
 Anchors: `#usb` `#wireless` `#self-mode` `#smooth` `#everyday` `#navigation` `#calls` `#messages` `#voice` `#difference` `#screens` `#wheel-keys` `#gps` `#widgets` `#auto-start` `#languages` `#setup` `#plans` `#faq` `#get`
 
 Organic Play URL: `https://play.google.com/store/apps/details?id=com.auto.dashlink.headunit&referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Dandroid-auto%26utm_term%3Dandroid-auto`
-
-## /carplay/
-
-| Variant | Matches | Headline |
-|---|---|---|
-| *(default)* | — |  |
-
-Try: `https://dashlink-automotive.github.io/carplay/?c=`
-
-Anchors: `#what` `#beta` `#join` `#next` `#faq`
-
-Organic Play URL: `https://play.google.com/store/apps/details?id=com.auto.dashlink.headunit&referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Dcarplay%26utm_term%3Dcarplay`
 
 ## /dashboard/
 

@@ -1322,9 +1322,3 @@ main{overflow-x:clip}
 .hero-install b{color:var(--ink)}
 @media(max-width:420px){.hero-install{font-size:.78rem}}
 .hero-center .hero-install{margin-left:auto;margin-right:auto;text-align:left}
-
-/* CarPlay (beta) in the menu, on every page */
-.nl-beta::after{content:"Beta";margin-left:6px;padding:2px 6px;border-radius:100px;font-size:.62rem;font-weight:700;background:linear-gradient(100deg,#8ab8ff,#5fe0b6);color:#04231f;vertical-align:2px}
-.nav-links .nl-beta[aria-current]::after{content:"Beta";position:static;height:auto;background:linear-gradient(100deg,#8ab8ff,#5fe0b6);border-radius:100px}
-.sheet .nl-beta::after{align-self:flex-start;order:-1;margin:0 0 4px}
-@media(min-width:1181px) and (max-width:1360px){.nav{gap:14px}.nav-links{gap:13px}.nav-links a{font-size:.86rem}}

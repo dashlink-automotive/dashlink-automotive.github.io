@@ -1,5 +1,4 @@
 import { head, media, icon, racingLockup, button, showcase, feature, phoneTabs, pitWall, upgrade, connectDemo, hero, pillarCards, plansTable, proBadge, driveBadge, TRY_FREE } from '../components.mjs';
-import { launchPill, launchBand } from '../carplay.mjs';
 import { ANALYSIS_TOUR, SENSORS, PIT_WALL } from '../racing.mjs';
 
 const S = SENSORS('');
@@ -14,9 +13,7 @@ const page = {
   pillar: 'home',
   title: 'DashLink — add Android Auto to the head unit already in your car',
   description: 'No Android Auto on your Android head unit? DashLink adds it, plus a full car dashboard and motorsport timing. No new stereo, no new hardware, no account.',
-  assets: ['carplay'],
   hero: {
-    top: launchPill('carplay/'),
     eyebrow: 'For the Android head unit already in your car',
     title: 'Add Android Auto to your head unit. <span class="grad-text">Try DashLink free.</span>',
     sub: 'DashLink brings Android Auto to head units that don&rsquo;t have it, plus a full car dashboard and motorsport timing. Every feature is unlocked during your trial, and afterwards DashLink stays free.',
@@ -30,7 +27,6 @@ const page = {
   body() {
     return [
       hero(this.hero),
-      launchBand(),
       pillarCards({ id: 'explore', eyebrow: 'What&rsquo;s inside', title: 'One app. <span class="grad-text">Five upgrades for your car.</span>', sub: 'Try all of them free. Features with a Drive or Pro badge stay with those plans after the trial; the rest stay free.', items: [
         { href: 'android-auto/', tier: 'drive', title: 'Android Auto', body: 'Maps, music and calls on the screen you already have. USB, wireless or no phone at all.', media: { img: 'aa_home.webp', w: 2400, h: 1080, alt: 'Android Auto on a head unit' } },
         { href: 'dashboard/', tier: 'free', title: 'Dashboard', body: 'Dock mode turns the screen into a car dashboard: speed, time, music, trip and apps.', media: { img: 'v5/dock-cockpit.webp', w: 2000, h: 1250, alt: 'Dock mode, Cockpit layout' } },

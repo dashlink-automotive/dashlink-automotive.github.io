@@ -21,7 +21,6 @@ BLUE, RED = (47, 157, 255), (255, 43, 58)
 PAGES = {
     'home': (['Add Android Auto to', 'your head unit.'], 'Try DashLink free', 'v3/cabin-night.webp', False),
     'android-auto': (['Android Auto on the', 'screen in your car.'], 'USB · Wireless · Self mode', 'v2/home.webp', False),
-    'carplay': (['iPhone, it’s', 'your turn.'], 'DashLink CarPlay · Beta waitlist', 'v15/cp-wireless.webp', False),
     'dashboard': (['Your car’s dashboard,', 'redrawn.'], '7 layouts · 6 speedometers', 'v4/dock-cockpit.webp', False),
     'trips-fuel-maintenance': (['Know every trip.', 'Miss no service.'], 'Trips · Fuel estimates · Reminders', 'v2/fuel-costs.webp', False),
     'diagnostics': (['Check-engine light?', 'Read it on your dash.'], 'Fault codes · Engine gauges · Live data', 'v14/diag-gauges.webp', False),
